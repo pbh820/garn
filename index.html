@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Garn Lager</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, sans-serif; background: #121212; color: white; padding: 20px; margin: 0; }
+        h1 { color: #bb86fc; text-align: center; font-size: 24px; margin-top: 40px; }
+        #searchInput { 
+            width: 100%; padding: 15px; margin-bottom: 20px; border-radius: 12px; 
+            border: 1px solid #333; background: #252525; color: white; font-size: 16px; box-sizing: border-box;
+        }
+        .card { 
+            background: #1e1e1e; padding: 15px; border-radius: 15px; margin-bottom: 12px; 
+            border-left: 6px solid #03dac6; box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+        }
+        .brand { font-weight: bold; font-size: 1.1em; color: #03dac6; }
+        .details { font-size: 0.9em; color: #b0b0b0; margin-top: 4px; }
+        .tag { display: inline-block; background: #333; padding: 4px 8px; border-radius: 6px; font-size: 0.8em; margin-top: 8px; color: #bb86fc; }
+    </style>
+</head>
+<body>
+
+    <h1>🧶 Mit Garnlager</h1>
+    <input type="text" id="searchInput" placeholder="Søg i dit garn..." onkeyup="filterYarn()">
+
+    <div id="yarnList">
+        <div class="card">
+            <div class="brand">Malabrigo Rios</div>
+            <div class="details">Farve: Whales Road | Vægt: Worsted</div>
+            <div class="tag">Lager: 3 fed</div>
+        </div>
+        <div class="card">
+            <div class="brand">Lion Brand 24/7</div>
+            <div class="details">Farve: Aqua | Vægt: Cotton</div>
+            <div class="tag">Lager: 1.5 nøgler</div>
+        </div>
+    </div>
+
+    <script>
+        function filterYarn() {
+            let input = document.getElementById('searchInput').value.toLowerCase();
+            let cards = document.getElementsByClassName('card');
+            for (let i = 0; i < cards.length; i++) {
+                let text = cards[i].innerText.toLowerCase();
+                cards[i].style.display = text.includes(input) ? "" : "none";
+            }
+        }
+    </script>
+</body>
+</html>
